@@ -43,7 +43,7 @@ pip3 install -r ./molecule/requirements.txt
 
 ## Scenarios
 
-Currently there are two testing scenarios available.
+Currently these testing scenarios are available:
 
 ### `default`
 
@@ -60,6 +60,10 @@ Tests an installation which builds the container image on the server (`omnitools
 Self-building produces a different image from the published one — the role renders its own Dockerfile over upstream's and serves the site with Static Web Server rather than nginx — so this scenario verifies what only self-building can get wrong: that the source tree is at the git tag the version names, that the role's Dockerfile really replaced upstream's, that the `SERVER_*` variables reach the server (they are live here and inert on the published image), and that the container keeps its unprivileged user, read-only root filesystem and dropped capabilities.
 
 Building the front-end from source is by far the slowest job in CI, and it only changes behavior when a version in `defaults/main.yml` changes, so the workflow gates it on such a bump and on `workflow_dispatch`. Run it by hand whenever `templates/Dockerfile.j2` or the self-build tasks change.
+
+### `default-stale-container`
+
+Tests that OmniTools is still considered to need a restart when its configuration changed, but the service was not restarted afterwards (e.g. because a previous run failed midway).
 
 ## Running
 

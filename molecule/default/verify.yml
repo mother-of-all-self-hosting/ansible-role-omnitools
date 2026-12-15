@@ -18,6 +18,8 @@
   gather_facts: false
 
   vars:
+    omnitools_verify_timezone: Asia/Tokyo
+
     omnitools_verify_units:
       - omnitools.service
 
@@ -238,10 +240,10 @@
 
         - name: Assert the role's environment file reached the OmniTools process
           ansible.builtin.assert:
-            that: omnitools_container_tz.stdout == omnitools_environment_variables_tz
+            that: omnitools_container_tz.stdout == omnitools_verify_timezone
             fail_msg: >-
               The OmniTools process has TZ={{ omnitools_container_tz.stdout }},
-              but the role was asked for {{ omnitools_environment_variables_tz }}
+              but the role was asked for {{ omnitools_verify_timezone }}
             success_msg: "The OmniTools process has TZ={{ omnitools_container_tz.stdout }}"
 
         # templates/labels.j2 is the other direction the role's configuration
