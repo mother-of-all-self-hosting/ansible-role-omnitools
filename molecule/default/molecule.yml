@@ -81,9 +81,10 @@ provisioner:
 
         omnitools_container_http_host_bind_port: "127.0.0.1:{{ omnitools_molecule_http_bind_port }}"
 
-        # A timezone no image would ever default to, so that reading it back
-        # out of the running process proves templates/env.j2 reached it.
-        omnitools_environment_variables_tz: Pacific/Chatham
+        # Neither the role's default of UTC nor the test host's zone, so
+        # that the timezone the container ends up in can only have come from
+        # templates/env.j2.
+        omnitools_environment_variables_tz: Asia/Tokyo
   env:
     # Workaround for https://github.com/ansible/molecule/issues/4391
     ANSIBLE_ROLES_PATH: ${MOLECULE_PROJECT_DIRECTORY}/..:/.ansible/roles:/usr/share/ansible/roles:/etc/ansible/roles:~/.ansible/roles
