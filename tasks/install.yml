@@ -94,7 +94,7 @@
         dockerfile: Dockerfile
         path: "{{ omnitools_container_image_self_build_src_files_path }}"
         pull: true
-        rebuild: "{{ 'always' if omnitools_git_pull_results.before != omnitools_git_pull_results.after | bool else 'never' }}"
+        rebuild: "{{ 'always' if omnitools_git_pull_results.before != omnitools_git_pull_results.after else 'never' }}"
       register: omnitools_container_image_build_result
 
 - name: Run if 'host' network is not specified to be used
